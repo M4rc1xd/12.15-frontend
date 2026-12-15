@@ -27,10 +27,32 @@ function App() {
     adatLekeres()
   }, [])
 
+  const raktarFrissites = async (id: number, ujRaktar: number) => {
+    try {
+      const response = await fetch(`${API}/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ id, raktaron: ujRaktar })
+      })
+      if (!response.ok) {
+        throw new Error("Hiba")
+      }
+      setDrinks(prevDrinks =>
+        prevDrinks.map(drink =>
+          drink.id === id ? { ...drink, raktaron: ujRaktar } : drink
+        )
+      )
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
   return (
     <>
     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }}>
-      <Listazas drinks={drinks} />
+      <Listazas drinks={drinks} raktarFrissites={raktarFrissites} />
       </div>
     </>
   )

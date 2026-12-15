@@ -1,12 +1,10 @@
-import { useEffect } from 'react';
 import type {Drink} from './drinks.ts'
 interface listazasProps {
     drinks: Drink[];
+    raktarFrissites: (id: number, ujRaktar: number) => Promise<void>;
 }
 
 export default function Listazas(props:  listazasProps) {
-    const api = "http://localhost:3000/drinks"
-
     return (
         <>
         
@@ -20,6 +18,8 @@ export default function Listazas(props:  listazasProps) {
                 <p className={drink.raktaron > 500 ? 'text-success card-text' : 'text-danger card-text'}>
                     Raktáron: {drink.raktaron}
                 </p>
+                <button className="btn btn-success" onClick= {() => void props.raktarFrissites(drink.id, drink.raktaron + 100)}>+100</button>
+                <button className="btn btn-danger" onClick= {() => void props.raktarFrissites(drink.id, drink.raktaron - 100)}>-100</button>
                 </div>
             </div>
         ))}
