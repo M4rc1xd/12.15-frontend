@@ -20,6 +20,7 @@ export default function Listazas(props:  listazasProps) {
                 </p>
                 <button className="btn btn-success" onClick= {() => void props.raktarFrissites(drink.id, drink.raktaron + 100)}>+100</button>
                 <button className="btn btn-danger" onClick= {() => void props.raktarFrissites(drink.id, drink.raktaron - 100)}>-100</button>
+                <button className="btn btn-warning" onClick= {() => void props.raktarFrissites(drink.id, 0)}>Nullaz</button>
                 </div>
             </div>
         ))}
